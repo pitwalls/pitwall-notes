@@ -1,0 +1,97 @@
+{
+  "originRepository": "https://github.com/pitwalls/pitwall",
+  "originCommit": "8006f85652110e870242ddd1c13e97011c9f91d1",
+  "originDirectory": "tiles/notes",
+  "sdkRepository": "https://github.com/pitwalls/pitwall",
+  "sdkRevision": "8006f85652110e870242ddd1c13e97011c9f91d1",
+  "minimumPitwall": "0.9.0",
+  "world": "pitwall:tile@0.1.0",
+  "migrationChanges": [
+    "public SDK and dev-only harness Git pins",
+    "standalone dependency graph fence, Cargo artifact discovery, CI and unsigned-package workflow",
+    "source-repository metadata and standalone instructions",
+    "local authoring skill snapshot and committed dependency lock"
+  ],
+  "originalFileSha256": {
+    ".gitignore": "9604d1e35f8586a6df66f320c432b2c363551d3c4fc2c4a2cec5eb70ba4505e6",
+    "AGENTS.md": "b4b5e35c12de391dd23c51f502bf9d3c4dfd731eea1905fe41ec78d39a71b5e9",
+    "Cargo.toml": "28c8c9133578f16e469501dcdf337cdf8e9c18a39d3b4dc60ef2bc116e4dacab",
+    "LICENSE": "578fa2ea70acb2edeff0500522009a53e5bea6a4baaebfeba6874c4d45b4618a",
+    "README.md": "d12218e8d7986fb5af225b6c33e68a085dc13b07c5e99077acb1523259b6d0ea",
+    "assets/icon.png": "b79fc1f3329368bfb41a4e0ba910dbe5e3649089a2f5138e5fb284bd76762a1e",
+    "extension.json": "f94cab4d9c684d567b4c6864fe3c07765eed740c32aeef12ef5bb5435b9b383d",
+    "input.schema.json": "00a21de76f2d3b00a500bb070fd10877004c9d13e4ac5b324e21a1f87941a102",
+    "screenshots/selection-dark.png": "aa97a6288f9864534eaa3964227b21da3dc44689da238bba94a99fd026417e3c",
+    "screenshots/selection-light.png": "c845e6fb9359c6eb7afcd27a36e6cedc993de57d9265bbc4d363f7da1ad6d767",
+    "screenshots/send-dark.png": "9da514a3d0c3e57ad488d112ba793b5ce2bf5f951ed1fe41ef77598fc9e88cd5",
+    "screenshots/send-light.png": "3c4dcfec3b93c8ee9d834e1cbf077d7e2239a94e66fc0523c5dfa113f35e254e",
+    "scripts/check-deps.sh": "ee46cbcb9ee0db406be5a2147f8d321c81969f6c002eeea5baf1d3d55dc295b5",
+    "src/lib.rs": "261826730c67cecc1cc850a343b45f2c2c2265d47591726d687d95d8f615a3f4",
+    "src/note.rs": "ed941625359a23652f91f760ae6ca567cd3af3437e7177f84d8d202bd42f00b6",
+    "tests/project.rs": "1066b1d5350d23144a8dc5de0f3c693be5ccb23dfee83afb5b54d8180744ab5f",
+    "tests/tile.rs": "09259cf502b4c4050c59186c565c3fcce0312c4e099a7f690628114c3b6f4b2e"
+  },
+  "localValidation": {
+    "platform": "Darwin",
+    "osVersion": "26.5",
+    "architecture": "arm64",
+    "testsPassed": 44,
+    "testsIgnored": 0,
+    "commands": [
+      [
+        "python3",
+        "scripts/build-component.py"
+      ],
+      [
+        "cargo",
+        "test",
+        "--locked",
+        "--all-features",
+        "--",
+        "--test-threads=2"
+      ],
+      [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--target",
+        "wasm32-wasip2",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "python3",
+        "scripts/check-deps.py"
+      ],
+      [
+        "/tmp/pitwall-extension-split/tools-8006f856/bin/pitwall-cli",
+        "extension",
+        "check",
+        ".",
+        "--human"
+      ],
+      [
+        "/tmp/pitwall-extension-split/tools-8006f856/bin/pitwall-cli",
+        "extension",
+        "pack",
+        ".",
+        "--out",
+        "/tmp/pitwall-extension-split/staged-8006f856/pitwall-notes/release/notes-0.1.0.pwtile",
+        "--human"
+      ]
+    ],
+    "gitCache": "Exact public commit object seeded locally after independently verifying the GitHub release ref; not a clean-network download test."
+  },
+  "releaseStatus": "No remote created or published. No production signing. Select one canonical artifact per version before release/import; reproducibility is not asserted."
+}
